@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mom</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f6efff, #eadcff, #d9c2ff);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #4b2e63;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      margin: 0;
+      transition: background 0.4s ease;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      opacity: 0.6;
+      animation: floatUp linear infinite;
+      color: #b57edc;
+      user-select: none;
+    }
+
+    .floating-hearts span:nth-child(1) { left: 8%; animation-duration: 8s; animation-delay: 0s; }
+    .floating-hearts span:nth-child(2) { left: 18%; animation-duration: 10s; animation-delay: 2s; }
+    .floating-hearts span:nth-child(3) { left: 30%; animation-duration: 7s; animation-delay: 1s; }
+    .floating-hearts span:nth-child(4) { left: 42%; animation-duration: 11s; animation-delay: 3s; }
+    .floating-hearts span:nth-child(5) { left: 55%; animation-duration: 9s; animation-delay: 0.5s; }
+    .floating-hearts span:nth-child(6) { left: 67%; animation-duration: 8s; animation-delay: 2.5s; }
+    .floating-hearts span:nth-child(7) { left: 78%; animation-duration: 12s; animation-delay: 1.5s; }
+    .floating-hearts span:nth-child(8) { left: 90%; animation-duration: 9s; animation-delay: 4s; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 28px;
+      box-shadow: 0 15px 40px rgba(117, 73, 143, 0.18);
+      padding: 40px 28px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eadcff;
+      color: #7d4aa8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 12px;
+      color: #6f3fa0;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #6d5a7c;
+      margin-bottom: 26px;
+      line-height: 1.7;
+    }
+
+    .message {
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 22px;
+      padding: 24px;
+      line-height: 1.9;
+      font-size: 1.06rem;
+      color: #53366b;
+      margin-bottom: 24px;
+      box-shadow: inset 0 0 0 1px rgba(181, 126, 220, 0.15);
+    }
+
+    .message strong {
+      color: #7a3eb1;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-weight: 600;
+    }
+
+    .primary {
+      background: #a66dd4;
+      color: white;
+      box-shadow: 0 10px 20px rgba(166, 109, 212, 0.25);
+    }
+
+    .primary:hover {
+      transform: translateY(-2px);
+      background: #9558c7;
+    }
+
+    .secondary {
+      background: #f2e8ff;
+      color: #7a48a6;
+    }
+
+    .secondary:hover {
+      transform: translateY(-2px);
+      background: #eadcff;
+    }
+
+    .hidden-note {
+      margin-top: 22px;
+      background: #fff7ff;
+      border: 1px dashed #c49be8;
+      border-radius: 18px;
+      padding: 18px;
+      display: none;
+      color: #6b3c93;
+      line-height: 1.8;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 0.95rem;
+      color: #7d6a8b;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      animation: twinkle 2.5s infinite ease-in-out;
+    }
+
+    .sparkle.one { top: 12%; left: 10%; }
+    .sparkle.two { top: 18%; right: 12%; animation-delay: 0.8s; }
+    .sparkle.three { bottom: 18%; left: 14%; animation-delay: 1.6s; }
+    .sparkle.four { bottom: 14%; right: 18%; animation-delay: 0.4s; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.8); opacity: 0.4; }
+      50% { transform: scale(1.5); opacity: 1; }
+    }
+
+    /* Secret page */
+    .secret-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #2a1238, #53326e, #cbb4ef);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .secret-page.active {
+      display: flex;
+    }
+
+    .secret-content {
+      position: relative;
+      width: min(900px, 100%);
+      min-height: 80vh;
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 20px 60px rgba(30, 10, 40, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 100px;
+    }
+
+    .secret-content h2 {
+      color: #fff4ff;
+      font-size: clamp(2rem, 6vw, 3.7rem);
+      margin-bottom: 10px;
+      text-align: center;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    .secret-content p {
+      color: #f7edff;
+      font-size: 1.08rem;
+      text-align: center;
+      margin-bottom: 26px;
+      z-index: 2;
+    }
+
+    .close-btn {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    .pixel-sky-heart,
+    .pixel-sky-balloon {
+      position: absolute;
+      image-rendering: pixelated;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    .pixel-sky-heart {
+      width: 26px;
+      height: 24px;
+      animation: floatSky 7s ease-in-out infinite;
+    }
+
+    .pixel-sky-balloon {
+      width: 24px;
+      height: 38px;
+      animation: floatSky 8s ease-in-out infinite;
+    }
+
+    .h1 { top: 12%; left: 8%; animation-delay: 0s; }
+    .h2 { top: 20%; right: 10%; animation-delay: 1s; }
+    .h3 { top: 38%; left: 14%; animation-delay: 2s; }
+    .h4 { top: 50%; right: 16%; animation-delay: 0.6s; }
+
+    .b1 { top: 15%; left: 24%; animation-delay: 0.3s; }
+    .b2 { top: 28%; right: 24%; animation-delay: 1.5s; }
+    .b3 { top: 58%; left: 22%; animation-delay: 2.2s; }
+    .b4 { top: 62%; right: 20%; animation-delay: 0.9s; }
+
+    @keyframes floatSky {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .garden {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 42%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(144, 100, 180, 0.18));
+      z-index: 0;
+    }
+
+    .ground {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 90px;
+      background: linear-gradient(180deg, #7c5aa3, #5c3b7a);
+      box-shadow: inset 0 8px 0 rgba(255,255,255,0.08);
+    }
+
+    .pixel-flower {
+      position: absolute;
+      bottom: 70px;
+      width: 64px;
+      height: 120px;
+      transform-origin: bottom center;
+      animation: flowerBob 3s ease-in-out infinite;
+    }
+
+    .flower1 { left: 8%; animation-delay: 0s; }
+    .flower2 { left: 20%; animation-delay: 0.7s; }
+    .flower3 { left: 33%; animation-delay: 1.4s; }
+    .flower4 { left: 46%; animation-delay: 0.4s; }
+    .flower5 { left: 59%; animation-delay: 1.1s; }
+    .flower6 { left: 72%; animation-delay: 0.2s; }
+    .flower7 { left: 84%; animation-delay: 1.8s; }
+
+    @keyframes flowerBob {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(-8px); }
+    }
+
+    .stem {
+      position: absolute;
+      left: 29px;
+      bottom: 0;
+      width: 6px;
+      height: 72px;
+      background: #6db38f;
+      box-shadow:
+        0 -8px 0 #6db38f,
+        0 -16px 0 #6db38f,
+        0 -24px 0 #6db38f,
+        0 -32px 0 #6db38f,
+        0 -40px 0 #6db38f,
+        0 -48px 0 #6db38f,
+        0 -56px 0 #6db38f,
+        0 -64px 0 #6db38f;
+    }
+
+    .leaf.left,
+    .leaf.right {
+      position: absolute;
+      bottom: 28px;
+      width: 16px;
+      height: 12px;
+      background: #83c59e;
+    }
+
+    .leaf.left {
+      left: 10px;
+      box-shadow: 0 -12px 0 #83c59e;
+    }
+
+    .leaf.right {
+      right: 10px;
+      box-shadow: 0 -12px 0 #83c59e;
+    }
+
+    .petal {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #b58ee6;
+    }
+
+    .flower-center {
+      position: absolute;
+      left: 25px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      background: #f5d7ff;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.08);
+    }
+
+    .p1 { left: 25px; top: 2px; }
+    .p2 { left: 10px; top: 16px; }
+    .p3 { left: 40px; top: 16px; }
+    .p4 { left: 18px; top: 30px; }
+    .p5 { left: 32px; top: 30px; }
+
+    .pixel-lavender .flower-center {
+      left: 27px;
+      top: 10px;
+      width: 10px;
+      height: 10px;
+      background: #ecd8ff;
+    }
+
+    .pixel-lavender .bud {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #9d71d1;
+    }
+
+    .pixel-lavender .bud1 { left: 26px; top: 0; }
+    .pixel-lavender .bud2 { left: 16px; top: 10px; }
+    .pixel-lavender .bud3 { left: 36px; top: 10px; }
+    .pixel-lavender .bud4 { left: 22px; top: 20px; }
+    .pixel-lavender .bud5 { left: 30px; top: 20px; }
+    .pixel-lavender .bud6 { left: 26px; top: 30px; }
+
+    .pixel-heart-shape div,
+    .pixel-balloon-shape div {
+      position: absolute;
+    }
+
+    .pixel-heart-shape .sq,
+    .pixel-balloon-shape .sq {
+      width: 6px;
+      height: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .card {
+        padding: 30px 20px;
+      }
+
+      .message {
+        font-size: 1rem;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .secret-content {
+        min-height: 88vh;
+        padding-top: 32px;
+      }
+
+      .garden {
+        height: 48%;
+      }
+
+      .pixel-flower {
+        transform: scale(0.8);
+        transform-origin: bottom center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span>💜</span>
+    <span>✨</span>
+    <span>💜</span>
+    <span>🌷</span>
+    <span>✨</span>
+    <span>💜</span>
+    <span>🌸</span>
+    <span>✨</span>
+  </div>
+
+  <div class="sparkle one"></div>
+  <div class="sparkle two"></div>
+  <div class="sparkle three"></div>
+  <div class="sparkle four"></div>
+
+  <main class="card">
+    <div class="tag">A Special Day for the Best Mom</div>
+    <h1>Happy Birthday, Mom 💜</h1>
+    <p class="subtitle">
+      Today is all about celebrating your kindness, your love, and the beautiful heart that makes everything brighter.
+    </p>
+
+    <section class="message">
+      Dear Mom,<br><br>
+      Thank you for every warm hug, every kind word, and every little thing you do with love.
+      You make life softer, safer, and more beautiful just by being in it.<br><br>
+      On your special day, I hope your heart feels as full of joy as the hearts of everyone who loves you.
+      You deserve endless happiness, peace, laughter, and all the lovely moments in the world.<br><br>
+      <strong>Happy Birthday to the most wonderful mom ever.</strong>
+    </section>
+
+    <div class="buttons">
+      <button class="primary" onclick="showSurprise()">Open My Special Message</button>
+      <button class="secondary" onclick="changeBackground()">Change the Mood</button>
+      <button class="secondary" onclick="openSecretPage()">Secret Surprise</button>
+    </div>
+
+    <div class="hidden-note" id="surpriseNote">
+      You are my comfort, my inspiration, and one of the biggest blessings in my life. <br>
+      I love you more than words can ever explain. 💜 <br>
+	    Selamat ulang tahun! <br>
+	    selamat hari jadi! <br>
+	    doğum günün kutlu olsun! <br>
+
+    </div>
+
+    <p class="footer">Made with love for Mom ✨</p>
+  </main>
+
+  <div class="secret-page" id="secretPage">
+    <div class="secret-content">
+      <div class="pixel-sky-heart h1 pixel-heart-shape">
+        <div class="sq" style="left:6px;top:0;background:#d28cff"></div>
+        <div class="sq" style="left:12px;top:0;background:#d28cff"></div>
+        <div class="sq" style="left:0;top:6px;background:#d28cff"></div>
+        <div class="sq" style="left:6px;top:6px;background:#d28cff"></div>
+        <div class="sq" style="left:12px;top:6px;background:#d28cff"></div>
+        <div class="sq" style="left:18px;top:6px;background:#d28cff"></div>
+        <div class="sq" style="left:6px;top:12px;background:#c16bf3"></div>
+        <div class="sq" style="left:12px;top:12px;background:#c16bf3"></div>
+        <div class="sq" style="left:12px;top:18px;background:#a95ae6"></div>
+      </div>
+
+      <div class="pixel-sky-heart h2 pixel-heart-shape">
+        <div class="sq" style="left:6px;top:0;background:#f0b6ff"></div>
+        <div class="sq" style="left:12px;top:0;background:#f0b6ff"></div>
+        <div class="sq" style="left:0;top:6px;background:#f0b6ff"></div>
+        <div class="sq" style="left:6px;top:6px;background:#f0b6ff"></div>
+        <div class="sq" style="left:12px;top:6px;background:#f0b6ff"></div>
+        <div class="sq" style="left:18px;top:6px;background:#f0b6ff"></div>
+        <div class="sq" style="left:6px;top:12px;background:#d793ff"></div>
+        <div class="sq" style="left:12px;top:12px;background:#d793ff"></div>
+        <div class="sq" style="left:12px;top:18px;background:#c16bf3"></div>
+      </div>
+
+      <div class="pixel-sky-heart h3 pixel-heart-shape">
+        <div class="sq" style="left:6px;top:0;background:#d28cff"></div>
+        <div class="sq" style="left:12px;top:0;background:#d28cff"></div>
+        <div class="sq" style="left:0;top:6px;background:#d28cff"></div>
+        <div class="sq" style="left:6px;top:6px;background:#d28cff"></div>
+        <div class="sq" style="left:12px;top:6px;background:#d28cff"></div>
+        <div class="sq" style="left:18px;top:6px;background:#d28cff"></div>
+        <div class="sq" style="left:6px;top:12px;background:#c16bf3"></div>
+        <div class="sq" style="left:12px;top:12px;background:#c16bf3"></div>
+        <div class="sq" style="left:12px;top:18px;background:#a95ae6"></div>
+      </div>
+
+      <div class="pixel-sky-heart h4 pixel-heart-shape">
+        <div class="sq" style="left:6px;top:0;background:#efc8ff"></div>
+        <div class="sq" style="left:12px;top:0;background:#efc8ff"></div>
+        <div class="sq" style="left:0;top:6px;background:#efc8ff"></div>
+        <div class="sq" style="left:6px;top:6px;background:#efc8ff"></div>
+        <div class="sq" style="left:12px;top:6px;background:#efc8ff"></div>
+        <div class="sq" style="left:18px;top:6px;background:#efc8ff"></div>
+        <div class="sq" style="left:6px;top:12px;background:#d793ff"></div>
+        <div class="sq" style="left:12px;top:12px;background:#d793ff"></div>
+        <div class="sq" style="left:12px;top:18px;background:#ba68eb"></div>
+      </div>
+
+      <div class="pixel-sky-balloon b1 pixel-balloon-shape">
+        <div class="sq" style="left:6px;top:0;background:#d998ff"></div>
+        <div class="sq" style="left:12px;top:0;background:#d998ff"></div>
+        <div class="sq" style="left:0;top:6px;background:#d998ff"></div>
+        <div class="sq" style="left:6px;top:6px;background:#d998ff"></div>
+        <div class="sq" style="left:12px;top:6px;background:#d998ff"></div>
+        <div class="sq" style="left:18px;top:6px;background:#d998ff"></div>
+        <div class="sq" style="left:0;top:12px;background:#c777f0"></div>
+        <div class="sq" style="left:6px;top:12px;background:#c777f0"></div>
+        <div class="sq" style="left:12px;top:12px;background:#c777f0"></div>
+        <div class="sq" style="left:18px;top:12px;background:#c777f0"></div>
+        <div class="sq" style="left:6px;top:18px;background:#b864e5"></div>
+        <div class="sq" style="left:12px;top:18px;background:#b864e5"></div>
+        <div class="sq" style="left:9px;top:24px;background:#e9d7ff"></div>
+        <div class="sq" style="left:10px;top:30px;background:#f7ebff;height:8px;width:4px"></div>
+        <div class="sq" style="left:9px;top:38px;background:#f7ebff;height:8px;width:4px"></div>
+      </div>
+
+      <div class="pixel-sky-balloon b2 pixel-balloon-shape">
+        <div class="sq" style="left:6px;top:0;background:#efc8ff"></div>
+        <div class="sq" style="left:12px;top:0;background:#efc8ff"></div>
+        <div class="sq" style="left:0;top:6px;background:#efc8ff"></div>
+        <div class="sq" style="left:6px;top:6px;background:#efc8ff"></div>
+        <div class="sq" style="left:12px;top:6px;background:#efc8ff"></div>
+        <div class="sq" style="left:18px;top:6px;background:#efc8ff"></div>
+        <div class="sq" style="left:0;top:12px;background:#da9cff"></div>
+        <div class="sq" style="left:6px;top:12px;background:#da9cff"></div>
+        <div class="sq" style="left:12px;top:12px;background:#da9cff"></div>
+        <div class="sq" style="left:18px;top:12px;background:#da9cff"></div>
+        <div class="sq" style="left:6px;top:18px;background:#c777f0"></div>
+        <div class="sq" style="left:12px;top:18px;background:#c777f0"></div>
+        <div class="sq" style="left:9px;top:24px;background:#e9d7ff"></div>
+        <div class="sq" style="left:10px;top:30px;background:#f7ebff;height:8px;width:4px"></div>
+        <div class="sq" style="left:9px;top:38px;background:#f7ebff;height:8px;width:4px"></div>
+      </div>
+
+      <div class="pixel-sky-balloon b3 pixel-balloon-shape">
+        <div class="sq" style="left:6px;top:0;background:#d998ff"></div>
+        <div class="sq" style="left:12px;top:0;background:#d998ff"></div>
+        <div class="sq" style="left:0;top:6px;background:#d998ff"></div>
+        <div class="sq" style="left:6px;top:6px;background:#d998ff"></div>
+        <div class="sq" style="left:12px;top:6px;background:#d998ff"></div>
+        <div class="sq" style="left:18px;top:6px;background:#d998ff"></div>
+        <div class="sq" style="left:0;top:12px;background:#c777f0"></div>
+        <div class="sq" style="left:6px;top:12px;background:#c777f0"></div>
+        <div class="sq" style="left:12px;top:12px;background:#c777f0"></div>
+        <div class="sq" style="left:18px;top:12px;background:#c777f0"></div>
+        <div class="sq" style="left:6px;top:18px;background:#b864e5"></div>
+        <div class="sq" style="left:12px;top:18px;background:#b864e5"></div>
+        <div class="sq" style="left:9px;top:24px;background:#e9d7ff"></div>
+        <div class="sq" style="left:10px;top:30px;background:#f7ebff;height:8px;width:4px"></div>
+        <div class="sq" style="left:9px;top:38px;background:#f7ebff;height:8px;width:4px"></div>
+      </div>
+
+      <div class="pixel-sky-balloon b4 pixel-balloon-shape">
+        <div class="sq" style="left:6px;top:0;background:#f2d1ff"></div>
+        <div class="sq" style="left:12px;top:0;background:#f2d1ff"></div>
+        <div class="sq" style="left:0;top:6px;background:#f2d1ff"></div>
+        <div class="sq" style="left:6px;top:6px;background:#f2d1ff"></div>
+        <div class="sq" style="left:12px;top:6px;background:#f2d1ff"></div>
+        <div class="sq" style="left:18px;top:6px;background:#f2d1ff"></div>
+        <div class="sq" style="left:0;top:12px;background:#da9cff"></div>
+        <div class="sq" style="left:6px;top:12px;background:#da9cff"></div>
+        <div class="sq" style="left:12px;top:12px;background:#da9cff"></div>
+        <div class="sq" style="left:18px;top:12px;background:#da9cff"></div>
+        <div class="sq" style="left:6px;top:18px;background:#c777f0"></div>
+        <div class="sq" style="left:12px;top:18px;background:#c777f0"></div>
+        <div class="sq" style="left:9px;top:24px;background:#e9d7ff"></div>
+        <div class="sq" style="left:10px;top:30px;background:#f7ebff;height:8px;width:4px"></div>
+        <div class="sq" style="left:9px;top:38px;background:#f7ebff;height:8px;width:4px"></div>
+      </div>
+
+      <h2>For You, Mom 💜</h2>
+      <p>A little lavender pixel garden made with love.</p>
+
+      <div class="garden">
+        <div class="pixel-flower flower1 pixel-lavender">
+          <div class="bud bud1"></div><div class="bud bud2"></div><div class="bud bud3"></div>
+          <div class="bud bud4"></div><div class="bud bud5"></div><div class="bud bud6"></div>
+          <div class="flower-center"></div>
+          <div class="stem"></div>
+          <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+
+        <div class="pixel-flower flower2">
+          <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+          <div class="petal p4"></div><div class="petal p5"></div>
+          <div class="flower-center"></div>
+          <div class="stem"></div>
+          <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+
+        <div class="pixel-flower flower3 pixel-lavender">
+          <div class="bud bud1"></div><div class="bud bud2"></div><div class="bud bud3"></div>
+          <div class="bud bud4"></div><div class="bud bud5"></div><div class="bud bud6"></div>
+          <div class="flower-center"></div>
+          <div class="stem"></div>
+          <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+
+        <div class="pixel-flower flower4">
+          <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+          <div class="petal p4"></div><div class="petal p5"></div>
+          <div class="flower-center"></div>
+          <div class="stem"></div>
+          <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+
+        <div class="pixel-flower flower5 pixel-lavender">
+          <div class="bud bud1"></div><div class="bud bud2"></div><div class="bud bud3"></div>
+          <div class="bud bud4"></div><div class="bud bud5"></div><div class="bud bud6"></div>
+          <div class="flower-center"></div>
+          <div class="stem"></div>
+          <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+
+        <div class="pixel-flower flower6">
+          <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+          <div class="petal p4"></div><div class="petal p5"></div>
+          <div class="flower-center"></div>
+          <div class="stem"></div>
+          <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+
+        <div class="pixel-flower flower7 pixel-lavender">
+          <div class="bud bud1"></div><div class="bud bud2"></div><div class="bud bud3"></div>
+          <div class="bud bud4"></div><div class="bud bud5"></div><div class="bud bud6"></div>
+          <div class="flower-center"></div>
+          <div class="stem"></div>
+          <div class="leaf left"></div><div class="leaf right"></div>
+        </div>
+
+        <div class="ground"></div>
+      </div>
+
+      <button class="primary close-btn" onclick="closeSecretPage()">Back</button>
+    </div>
+  </div>
+
+  <script>
+    function showSurprise() {
+      const note = document.getElementById('surpriseNote');
+      note.style.display = 'block';
+    }
+
+    function changeBackground() {
+      const backgrounds = [
+        'linear-gradient(135deg, #f6efff, #eadcff, #d9c2ff)',
+        'linear-gradient(135deg, #efe4ff, #dac0ff, #c7a6ff)',
+        'linear-gradient(135deg, #fff0fb, #eedcff, #d7c0ff)',
+        'linear-gradient(135deg, #f3ebff, #e6d8ff, #ceb5ff)'
+      ];
+
+      const next = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+      document.body.style.background = next;
+    }
+
+    function openSecretPage() {
+      document.getElementById('secretPage').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSecretPage() {
+      document.getElementById('secretPage').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+  </script>
+</body>
+</html>
